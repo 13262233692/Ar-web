@@ -1,0 +1,17 @@
+{
+  "name": "ar-indoor-navigation",
+  "version": "1.0.0",
+  "description": "AR Indoor Navigation Web App using AR.js + A-Frame",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8080 -c-1",
+    "dev": "npx http-server -p 8080 -c-1",
+    "serve": "npx http-server -p 8080 -c-1"
+  },
+  "keywords": ["ar", "aframe", "ar.js", "navigation", "indoor"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>AR 室内导航 - 多楼层</title>
+    
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <script src="https://raw.githack.com/donmccurdy/aframe-extras/master/dist/aframe-extras.min.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">正在初始化 AR 导航系统...</div>
+        <div class="loading-subtext">请允许摄像头权限</div>
+    </div>
+
+    <div id="floor-indicator" class="floor-indicator">1楼</div>
+
+    <a-scene 
+        embedded
+        vr-mode-ui="enabled: false"
+        renderer="logarithmicDepthBuffer: true; antialias: true; alpha: true"
+        arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;"
+        gesture-detector
+    >
+        <a-assets>
+            <a-mixin id="room-label" 
+                geometry="primitive: plane; width: 2; height: 0.6"
+                material="color: #000; opacity: 0.7; transparent: true"
+                text="align: center; color: #fff; width: 2; zOffset: 0.01"
+                look-at="[camera]">
+            </a-mixin>
+        </a-assets>
+
+        <a-entity camera look-controls="enabled: false" position="0 1.6 0"></a-entity>
+
+        <a-marker 
+            type="pattern" 
+            url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/data/patt.hiro"
+            id="marker-room-101"
+            preset="hiro"
+            emitevents="true"
+            cursor="rayOrigin: mouse"
+        >
+            <a-entity position="0 0 0">
+                <a-cylinder color="#00ff88" radius="0.5" height="0.05" position="0 0 0"></a-cylinder>
+                <a-plane color="#000" opacity="0.8" position="0 0.5 0" width="1.5" height="0.4" look-at="[camera]">
+                    <a-text value="101室 - 会议室A&#10;1楼" align="center" color="#00ff88" width="1.5" position="0 0 0.01"></a-text>
+                </a-plane>
+            </a-entity>
+        </a-marker>
+
+        <a-marker 
+            type="pattern" 
+            url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/data/patt.kanji"
+            id="marker-room-102"
+            preset="kanji"
+            emitevents="true"
+            cursor="rayOrigin: mouse"
+        >
+            <a-entity position="0 0 0">
+                <a-cylinder color="#00ff88" radius="0.5" height="0.05" position="0 0 0"></a-cylinder>
+                <a-plane color="#000" opacity="0.8" position="0 0.5 0" width="1.5" height="0.4" look-at="[camera]">
+                    <a-text value="102室 - 接待室&#10;1楼" align="center" color="#00ff88" width="1.5" position="0 0 0.01"></a-text>
+                </a-plane>
+            </a-entity>
+        </a-marker>
+
+        <a-marker 
+            type="pattern" 
+            url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/data/patt.letterA"
+            id="marker-room-201"
+            preset="letterA"
+            emitevents="true"
+            cursor="rayOrigin: mouse"
+        >
+            <a-entity position="0 0 0">
+                <a-cylinder color="#00bfff" radius="0.5" height="0.05" position="0 0 0"></a-cylinder>
+                <a-plane color="#000" opacity="0.8" position="0 0.5 0" width="1.5" height="0.4" look-at="[camera]">
+                    <a-text value="201室 - 经理办公室&#10;2楼" align="center" color="#00bfff" width="1.5" position="0 0 0.01"></a-text>
+                </a-plane>
+            </a-entity>
+        </a-marker>
+
+        <a-marker 
+            type="pattern" 
+            url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/data/patt.letterB"
+            id="marker-room-202"
+            preset="letterB"
+            emitevents="true"
+            cursor="rayOrigin: mouse"
+        >
+            <a-entity position="0 0 0">
+                <a-cylinder color="#00bfff" radius="0.5" height="0.05" position="0 0 0"></a-cylinder>
+                <a-plane color="#000" opacity="0.8" position="0 0.5 0" width="1.5" height="0.4" look-at="[camera]">
+                    <a-text value="202室 - 开放办公区&#10;2楼" align="center" color="#00bfff" width="1.5" position="0 0 0.01"></a-text>
+                </a-plane>
+            </a-entity>
+        </a-marker>
+
+        <a-marker 
+            type="pattern" 
+            url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/data/patt.letterD"
+            id="marker-room-301"
+            preset="letterD"
+            emitevents="true"
+            cursor="rayOrigin: mouse"
+        >
+            <a-entity position="0 0 0">
+                <a-cylinder color="#ff6b00" radius="0.5" height="0.05" position="0 0 0"></a-cylinder>
+                <a-plane color="#000" opacity="0.8" position="0 0.5 0" width="1.5" height="0.4" look-at="[camera]">
+                    <a-text value="301室 - 物理实验室&#10;3楼" align="center" color="#ff6b00" width="1.5" position="0 0 0.01"></a-text>
+                </a-plane>
+            </a-entity>
+        </a-marker>
+
+        <a-marker 
+            type="pattern" 
+            url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/data/patt.letterE"
+            id="marker-room-302"
+            preset="letterE"
+            emitevents="true"
+            cursor="rayOrigin: mouse"
+        >
+            <a-entity position="0 0 0">
+                <a-cylinder color="#ff6b00" radius="0.5" height="0.05" position="0 0 0"></a-cylinder>
+                <a-plane color="#000" opacity="0.8" position="0 0.5 0" width="1.5" height="0.4" look-at="[camera]">
+                    <a-text value="302室 - 化学实验室&#10;3楼" align="center" color="#ff6b00" width="1.5" position="0 0 0.01"></a-text>
+                </a-plane>
+            </a-entity>
+        </a-marker>
+
+        <a-marker 
+            type="pattern" 
+            url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/data/patt.letterF"
+            id="marker-floor-1"
+            preset="letterF"
+            emitevents="true"
+            cursor="rayOrigin: mouse"
+        >
+            <a-entity position="0 0 0">
+                <a-cylinder color="#00ff88" radius="0.6" height="0.08" position="0 0 0"></a-cylinder>
+                <a-torus radius="0.6" radius-tubular="0.03" color="#ffffff" position="0 0.05 0" rotation="-90 0 0"></a-torus>
+                <a-plane color="#000" opacity="0.9" position="0 0.6 0" width="1.8" height="0.5" look-at="[camera]">
+                    <a-text value="1楼 - 大厅层&#10;Floor 1" align="center" color="#00ff88" width="1.6" position="0 0 0.01" font="aileronsemibold"></a-text>
+                </a-plane>
+            </a-entity>
+        </a-marker>
+
+        <a-marker 
+            type="pattern" 
+            url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/data/patt.letterT"
+            id="marker-floor-2"
+            preset="letterT"
+            emitevents="true"
+            cursor="rayOrigin: mouse"
+        >
+            <a-entity position="0 0 0">
+                <a-cylinder color="#00bfff" radius="0.6" height="0.08" position="0 0 0"></a-cylinder>
+                <a-torus radius="0.6" radius-tubular="0.03" color="#ffffff" position="0 0.05 0" rotation="-90 0 0"></a-torus>
+                <a-plane color="#000" opacity="0.9" position="0 0.6 0" width="1.8" height="0.5" look-at="[camera]">
+                    <a-text value="2楼 - 办公层&#10;Floor 2" align="center" color="#00bfff" width="1.6" position="0 0 0.01" font="aileronsemibold"></a-text>
+                </a-plane>
+            </a-entity>
+        </a-marker>
+
+        <a-marker 
+            type="pattern" 
+            url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/data/patt.letterH"
+            id="marker-floor-3"
+            preset="letterH"
+            emitevents="true"
+            cursor="rayOrigin: mouse"
+        >
+            <a-entity position="0 0 0">
+                <a-cylinder color="#ff6b00" radius="0.6" height="0.08" position="0 0 0"></a-cylinder>
+                <a-torus radius="0.6" radius-tubular="0.03" color="#ffffff" position="0 0.05 0" rotation="-90 0 0"></a-torus>
+                <a-plane color="#000" opacity="0.9" position="0 0.6 0" width="1.8" height="0.5" look-at="[camera]">
+                    <a-text value="3楼 - 实验层&#10;Floor 3" align="center" color="#ff6b00" width="1.6" position="0 0 0.01" font="aileronsemibold"></a-text>
+                </a-plane>
+            </a-entity>
+        </a-marker>
+
+        <a-marker 
+            type="pattern" 
+            url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/data/patt.letterC"
+            id="marker-stairs-1-2"
+            preset="letterC"
+            emitevents="true"
+            cursor="rayOrigin: mouse"
+        >
+            <a-entity position="0 0 0">
+                <a-cylinder color="#ffaa00" radius="0.6" height="0.08" position="0 0 0"></a-cylinder>
+                <a-cone radius-bottom="0.3" radius-top="0" height="0.5" color="#ff6600" position="0 0.3 0"></a-cone>
+                <a-torus radius="0.4" radius-tubular="0.04" color="#ffffff" position="0 0.05 0" rotation="-90 0 0"></a-torus>
+                <a-plane color="#000" opacity="0.9" position="0 0.8 0" width="2" height="0.6" look-at="[camera]">
+                    <a-text value="楼梯&#10;Stairs 1↔2" align="center" color="#ffaa00" width="1.8" position="0 0 0.01" font="aileronsemibold"></a-text>
+                </a-plane>
+            </a-entity>
+        </a-marker>
+
+        <a-entity id="navigation-container"></a-entity>
+    </a-scene>
+
+    <div id="ui-panel">
+        <div id="app-header">
+            <h1 id="app-title">🏢 AR 室内导航</h1>
+            <button id="toggle-ui-btn">收起</button>
+        </div>
+
+        <div id="floor-tabs-container">
+            <div id="floor-tabs" class="floor-tabs"></div>
+        </div>
+
+        <div id="current-floor-info" class="floor-info"></div>
+        
+        <div id="status-bar">正在初始化...</div>
+        
+        <div id="destination-info">请选择目标房间</div>
+        
+        <div id="room-list"></div>
+        
+        <div class="control-buttons">
+            <button id="start-nav-btn">开始导航</button>
+            <button id="stop-nav-btn">停止导航</button>
+        </div>
+
+        <div id="debug-panel" style="margin-top: 12px;">
+            <button id="toggle-debug-btn" style="width: 100%; padding: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: #888; cursor: pointer; font-size: 12px;">
+                ⚙️ 显示高级设置
+            </button>
+            
+            <div id="debug-controls" style="display: none; margin-top: 10px; padding: 12px; background: rgba(0,0,0,0.6); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+                <div style="margin-bottom: 10px;">
+                    <label style="display: block; font-size: 12px; color: #aaa; margin-bottom: 4px;">位置平滑度: <span id="position-alpha-value">0.12</span></label>
+                    <input type="range" id="position-alpha" min="0.01" max="1.0" step="0.01" value="0.12" style="width: 100%;">
+                </div>
+                
+                <div style="margin-bottom: 10px;">
+                    <label style="display: block; font-size: 12px; color: #aaa; margin-bottom: 4px;">旋转平滑度: <span id="rotation-alpha-value">0.10</span></label>
+                    <input type="range" id="rotation-alpha" min="0.01" max="1.0" step="0.01" value="0.10" style="width: 100%;">
+                </div>
+                
+                <div style="margin-bottom: 10px;">
+                    <label style="display: flex; align-items: center; font-size: 12px; color: #aaa; cursor: pointer;">
+                        <input type="checkbox" id="debug-mode" style="margin-right: 6px;">
+                        启用调试模式 (显示原始/滤波后位置对比)
+                    </label>
+                </div>
+                
+                <button id="show-all-rooms-btn" style="width: 100%; padding: 6px; margin-bottom: 8px; background: rgba(0,191,255,0.2); border: 1px solid rgba(0,191,255,0.4); border-radius: 6px; color: #00bfff; cursor: pointer; font-size: 12px;">
+                    🏢 显示所有楼层房间
+                </button>
+                
+                <button id="reset-filters-btn" style="width: 100%; padding: 6px; background: rgba(255,107,0,0.2); border: 1px solid rgba(255,107,0,0.4); border-radius: 6px; color: #ff6b00; cursor: pointer; font-size: 12px;">
+                    🔄 重置所有滤波器
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="navigation-panel">
+        <div id="route-info"></div>
+        <div style="text-align: center; color: #888; font-size: 11px;">跟随箭头前进，橙色箭头表示楼梯</div>
+    </div>
+
+    <div id="marker-help">
+        <strong>📷 使用说明</strong>
+        <p>扫描房间标记或楼层标记，选择目标房间开始导航。跨楼层导航会显示楼梯转换点。</p>
+    </div>
+
+    <script src="js/filter.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/marker-recognition.js"></script>
+    <script src="js/route-calculator.js"></script>
+    <script src="js/navigation-arrow.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loadingOverlay = document.getElementById('loading-overlay');
+                if (loadingOverlay) {
+                    loadingOverlay.classList.add('hidden');
+                }
+            }, 3000);
+        });
+
+        document.addEventListener('arjs-video-loaded', function(e) {
+            console.log('AR.js video loaded');
+            e.detail.component.video.style.transform = 'scaleX(-1)';
+        });
+
+        document.addEventListener('arjs-context-loaded', function() {
+            console.log('AR.js context fully loaded');
+            const loadingOverlay = document.getElementById('loading-overlay');
+            if (loadingOverlay) {
+                loadingOverlay.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
